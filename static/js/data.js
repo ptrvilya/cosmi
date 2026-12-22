@@ -614,6 +614,78 @@ window.COSMI_DATA = {
    "caption": "A human takes a drink from a water bottle with their left hand, and then makes a call on a phone with the right hand. The person wears a backpack."
   }
  ],
+ "robots": [
+  {
+   "id": "B007_S_black_chair_sit_Lh_mug_drink_13007587",
+   "src": "static/videos/robots/B007_S_black_chair_sit_Lh_mug_drink_13007587.mp4",
+   "poster": "static/videos/robots/B007_S_black_chair_sit_Lh_mug_drink_13007587.webp",
+   "caption": "A person sits on a black chair and drinks from a mug with the left hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [
+    "A person sits on a black chair."
+   ],
+   "parent_ids": []
+  },
+  {
+   "id": "B005_S_yoga_ball_sit_Rd_bowl_hold_8007557",
+   "src": "static/videos/robots/B005_S_yoga_ball_sit_Rd_bowl_hold_8007557.mp4",
+   "poster": "static/videos/robots/B005_S_yoga_ball_sit_Rd_bowl_hold_8007557.webp",
+   "caption": "A person sits on a yoga ball and holds a bowl with the right hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [
+    "A person sits on a yoga ball."
+   ],
+   "parent_ids": []
+  },
+  {
+   "id": "I010_Lf_soccer_ball_kick_Rd_flashlight_hold_8000149",
+   "src": "static/videos/robots/I010_Lf_soccer_ball_kick_Rd_flashlight_hold_8000149.mp4",
+   "poster": "static/videos/robots/I010_Lf_soccer_ball_kick_Rd_flashlight_hold_8000149.webp",
+   "caption": "A person kicks a soccer ball with the left foot and holds a flashlight with the right hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [
+    "A person kicks a soccer ball with the left foot."
+   ],
+   "parent_ids": []
+  },
+  {
+   "id": "I001_Lf_skateboard_hold_Lh_apple_eat_Rd_eyeglasses_hold_13003096",
+   "src": "static/videos/robots/I001_Lf_skateboard_hold_Lh_apple_eat_Rd_eyeglasses_hold_13003096.mp4",
+   "poster": "static/videos/robots/I001_Lf_skateboard_hold_Lh_apple_eat_Rd_eyeglasses_hold_13003096.webp",
+   "caption": "A person holds a skateboard with the left foot, eats an apple with the left hand, and holds eyeglasses with the right hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [
+    "A person holds a skateboard with the left foot."
+   ],
+   "parent_ids": []
+  },
+  {
+   "id": "I002_Lh_umbrella_rotate_Rd_banana_hold_1002724",
+   "src": "static/videos/robots/I002_Lh_umbrella_rotate_Rd_banana_hold_1002724.mp4",
+   "poster": "static/videos/robots/I002_Lh_umbrella_rotate_Rd_banana_hold_1002724.webp",
+   "caption": "A person rotates an umbrella with the left hand and holds a banana with the right hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [],
+   "parent_ids": []
+  },
+  {
+   "id": "A136_Rd_apple_hold_Ld_apple_hold_5006540",
+   "src": "static/videos/robots/A136_Rd_apple_hold_Ld_apple_hold_5006540.mp4",
+   "poster": "static/videos/robots/A136_Rd_apple_hold_Ld_apple_hold_5006540.webp",
+   "caption": "A person walks backwards, holds an apple with the right hand, and holds an apple with the left hand.",
+   "panels": 3,
+   "aspect": "1920 / 1024",
+   "parents": [
+    "A person walks backwards."
+   ],
+   "parent_ids": []
+  }
+ ],
  "hands": {
   "dataset": [
    {

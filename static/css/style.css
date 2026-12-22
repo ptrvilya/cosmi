@@ -213,6 +213,12 @@ img {
   scroll-margin-top: 72px;
 }
 
+/* A subsection directly under the section title keeps the title's own gap
+   (h2 margin-bottom), as between a title and its text elsewhere. */
+.section > .narrow + .subsection {
+  margin-top: 0;
+}
+
 .section-tinted {
   background: var(--bg-tint);
 }
@@ -1285,7 +1291,6 @@ figure {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  border-radius: var(--radius);
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -1300,8 +1305,7 @@ figure {
   margin: 0;
 }
 
-/* Every slide stretches to the tallest one; the caption box absorbs the
-   difference, so all caption boxes share one height. */
+/* A slide: annotation row, video, and a one-line caption below. */
 .slide-body {
   width: 100%;
   display: flex;
@@ -1355,9 +1359,8 @@ figure {
   }
 
   .slide-caption {
-    padding: 12px 14px;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    white-space: normal;         /* phones: too narrow for one line */
+    font-size: 0.85rem;
   }
 
   /* Method names: same column gap as the videos below, each name inside its column. */
@@ -1401,21 +1404,13 @@ figure {
 /* The composed panel is marked by its tag alone, without a frame. */
 
 .slide-caption {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 14px 0 0;
-  padding: 14px 24px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  margin: 12px 0 0;
   text-align: center;
-  font-size: 1.08rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--text);
+  white-space: nowrap;           /* one line; main.js shrinks the font of a long caption */
 }
 
 .carousel-nav {

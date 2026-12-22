@@ -41,7 +41,7 @@
                 <a href="#method">Method</a>
                 <a href="#results">Generations</a>
                 <a href="#comparisons">Comparisons</a>
-                <a href="#hands">Extensibility</a>
+                <a href="#applications">Applications</a>
                 <a href="#bibtex">BibTeX</a>
             </div>
         </div>
@@ -301,24 +301,49 @@
             </section>
         </section>
 
-        <section id="hands" class="section">
+        <section id="applications" class="section">
             <div class="narrow prose">
-                <p class="eyebrow">Extensibility</p>
-                <h2>Hand-object recordings become source clips</h2>
-                <p>
-                    Nothing in the composition is tied to a specific dataset. New objects, other datasets, and
-                    future captures enter through the same interaction rules. So do partial observations, such as
-                    hand-only recordings. A HOT3D recording, for example, captures only the hands and the object.
-                    Once we fit SMPL-X to the headset and the MANO hands, it becomes a full-body clip. The
-                    composition then combines it with other clips like any captured source.
-                </p>
+                <p class="eyebrow">Applications</p>
+                <h2>From hand-only recordings to humanoid robots</h2>
             </div>
-            <div class="wide">
-                <h3 class="sub">HOT3D Recordings with a Fitted Body</h3>
-                <div class="carousel" id="hands-dataset"></div>
-                <h3 class="sub">Multi-Object Interactions from HOT3D Clips</h3>
-                <div class="carousel" id="hands-composed"></div>
-            </div>
+
+            <section class="subsection">
+                <div class="narrow prose">
+                    <h3 class="sub">HOT3D Recordings with a Fitted Body</h3>
+                    <p>
+                        Hand-only recordings become source clips: we fit SMPL-X to the headset and MANO hands of
+                        HOT3D.
+                    </p>
+                </div>
+                <div class="wide">
+                    <div class="carousel" id="hands-dataset"></div>
+                </div>
+            </section>
+
+            <section class="subsection">
+                <div class="narrow prose">
+                    <h3 class="sub">Multi-Object Interactions from HOT3D Clips</h3>
+                    <p>
+                        The composition combines fitted HOT3D clips with clips from any other source.
+                    </p>
+                </div>
+                <div class="wide">
+                    <div class="carousel" id="hands-composed"></div>
+                </div>
+            </section>
+
+            <section class="subsection">
+                <div class="narrow prose">
+                    <h3 class="sub">Composed Interactions Retargeted to Humanoid Robots</h3>
+                    <p>
+                        The composed sequences also transfer to humanoid robots: we retarget them to the Unitree G1
+                        and H2.
+                    </p>
+                </div>
+                <div class="wide">
+                    <div class="carousel" id="robots-carousel"></div>
+                </div>
+            </section>
         </section>
 
         <section id="acknowledgements" class="section">

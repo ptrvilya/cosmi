@@ -694,6 +694,22 @@
     window.addEventListener("resize", fit);
   }
 
+  // A caption stays on one line: a long one gets a smaller font.
+  function fitCaptions(container) {
+    const captions = $$(".slide-caption", container);
+    const fit = () => captions.forEach((caption) => {
+      caption.style.fontSize = "";
+      if (getComputedStyle(caption).whiteSpace !== "nowrap" || !caption.clientWidth) return;
+      const size = parseFloat(getComputedStyle(caption).fontSize);
+      if (caption.scrollWidth > caption.clientWidth) {
+        caption.style.fontSize = `${Math.max(11, size * caption.clientWidth / caption.scrollWidth)}px`;
+      }
+    });
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+  }
+
   function carouselFrame(container, slides) {
     container.replaceChildren();
     const track = el("div", { class: "carousel-track" }, slides);
@@ -732,13 +748,14 @@
 
     container.append(stage, el("div", { class: "carousel-nav" }, dots));
     equalHeads(container);
+    fitCaptions(container);
     update();
   }
 
   // Composition slides: the render panels of one clip, with their tags and caption.
   function carousel(container, items, panelsFor, { maxPanels: widest, handColours = true } = {}) {
     // Every panel has the same size: slides with fewer panels are narrower,
-    // never shorter. The caption box is as wide as its video.
+    // never shorter. The caption is centred under its video.
     // When every slide is narrower than maxPanels, the carousel shrinks to the
     // widest slide, so the arrows stay beside the video.
     const used = Math.max(...items.map((item) => item.panels));
@@ -748,7 +765,7 @@
     const slides = items.map((item) => {
       const media = el("div", {
         class: "media",
-        style: `aspect-ratio: ${item.panels * 640} / 845`,
+        style: `aspect-ratio: ${item.aspect || `${item.panels * 640} / 845`}`,
       }, makeVideo(item));
       const body = el("div", { class: "slide-body", style: `max-width: ${(100 * item.panels) / maxPanels}%` }, [
         panelHeads(item, panelsFor(item)),
@@ -896,6 +913,17 @@
     ];
     carousel(handsDataset, DATA.hands.dataset, recordingPanels, { maxPanels: 4, handColours: false });
     carousel($("#hands-composed"), DATA.hands.composed, compositionPanels);
+  }
+
+  // Robots: the human clip, then the same motion retargeted to two humanoids.
+  const robotsCarousel = $("#robots-carousel");
+  if (robotsCarousel && DATA.robots) {
+    const robotPanels = () => [
+      { tag: "Human", role: "skin", caption: "Composed sequence on SMPL-X" },
+      { tag: "Unitree G1", role: "gray", caption: "Retargeted to the Unitree G1" },
+      { tag: "Unitree H2", role: "gray", caption: "Retargeted to the Unitree H2" },
+    ];
+    carousel(robotsCarousel, DATA.robots, robotPanels, { handColours: false });
   }
 
   // ---------------------------------------------------------------- bibtex
