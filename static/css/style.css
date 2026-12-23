@@ -638,6 +638,28 @@ h3.sub:first-child {
   vertical-align: -0.28em;
 }
 
+.venue {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 0;
+}
+
+.venue-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42em 1.15em;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gradient) border-box;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
